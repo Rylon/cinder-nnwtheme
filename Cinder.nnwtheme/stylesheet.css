@@ -1417,12 +1417,14 @@ body > .systemMessage { color: var(--system-message-color); }
 
 	/* iPad: the article pane is far wider than a phone, so Dynamic Type's
 	   phone-calibrated size reads small in the roomy column. Scale it up
-	   proportionally on wide viewports so it lands near macOS "medium",
-	   while still honoring the user's Dynamic Type setting. Narrow iPad
-	   split views fall below the breakpoint and stay phone-sized. */
+	   proportionally on wide viewports, while still honoring the user's
+	   Dynamic Type setting. Narrow iPad split views fall below the
+	   breakpoint and stay phone-sized. An unfolded iPhone Duo is as wide as
+	   an iPad mini and gets this too, which is why the step is 1.1 rather
+	   than Ember's 1.2: at 1.2 the Duo's text read too large. */
 	@media (min-width: 500px) {
-		&:root { font-size: calc([[font-size]]px * 1.2); }
-		& body .header { font-size: calc([[font-size]]px * 1.2); }
+		&:root { font-size: calc([[font-size]]px * 1.1); }
+		& body .header { font-size: calc([[font-size]]px * 1.1); }
 	}
 
 	& body a, & body a:visited, & body a * {
